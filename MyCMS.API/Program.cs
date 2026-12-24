@@ -86,6 +86,7 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<MenuService>();
 builder.Services.AddSingleton<FramePlaylistService>();
 builder.Services.AddControllers();
+builder.Services.AddHealthChecks();
 builder.Services.AddEndpointsApiExplorer();
 
 // 3. Swagger with JWT Support
@@ -188,6 +189,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseMiddleware<HttpMutationLoggingMiddleware>();
 app.MapControllers();
+app.MapHealthChecks("/health").AllowAnonymous();
 app.MapGet("/api/ping", () => Results.Ok("pong"));
 app.MapHub<StoryHub>("/storyHub");
 app.MapHub<OrdersHub>("/hubs/orders");
